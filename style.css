@@ -1,0 +1,231 @@
+# LP Somos Vizinhos - Documentação do Projeto Front-end
+
+> **Última atualização:** 12/02/2026
+> **Status:** Em desenvolvimento
+
+---
+
+## Visão Geral
+
+Landing Page do programa **Somos Vizinhos**.
+
+---
+
+## Estrutura de Arquivos
+
+```
+html/
+├── css/
+│   └── style.css              # CSS principal customizado
+├── js/
+│   └── script.js              # JavaScript principal (app object)
+├── img/                       # Imagens do projeto (.webp, .svg, .jpg, .png)
+├── vendor/                    # Bibliotecas de terceiros
+│   ├── bootstrap/             # Bootstrap 5
+│   ├── swiper/                # Swiper.js (carrosséis)
+│   ├── jquery/                # jQuery
+│   ├── counter/               # CountUp.js
+│   ├── fancybox/              # Lightbox para imagens
+│   └── icons/                 # Ícones customizados
+└── *.html                     # Páginas HTML
+```
+
+---
+
+## Stack Tecnológica
+
+| Tecnologia | Versão | Uso |
+|------------|--------|-----|
+| Bootstrap | 5.x | Grid system, componentes base |
+| jQuery | Min | Manipulação DOM (legado) |
+| Google Fonts | Sora | Fonte principal |
+
+---
+
+## Variáveis CSS
+
+```css
+:root {
+    --blue:   #002E60;    /* Cor principal */
+    --blue-light: #69D8FA;    /* Cor secundária */
+    --white:  #fff;       /* Fundo claro */
+    --gray:   #F0E9E6;    /* Fundo alternativo */
+    --shadow:   0 14px 60px 0 rgba(1, 77, 162, 0.13);    /* Sombra */
+}
+```
+
+---
+
+## Padrões de Nomenclatura
+
+### Classes CSS
+
+| Tipo | Padrão | Exemplos |
+|------|--------|----------|
+| Seções | kebab-case descritivo | `banner-top`, `text-image`, `donate-types` |
+| Modificadores | classe direta | `.yellow`, `.blue`, `.bg-gray` |
+| Utilitárias | prefixo descritivo | `.padding-tb`, `.img-radius`, `.img-radius-12` |
+| Bootstrap | classes nativas | `.container`, `.row`, `.col-lg-*` |
+
+### Estrutura HTML
+
+- Indentação: **4 espaços**
+- Atributos: aspas duplas
+- Imagens: sempre com `alt=""`
+- Classes: ordem - componente, modificador, utilitária, bootstrap
+
+---
+
+## Estrutura Base HTML
+
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Somos Vizinhos</title>
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Header fixo (clonado via JS) -->
+    <header class="fix">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg"></nav>
+        </div>
+    </header>
+
+    <!-- Wrapper para smooth scroll -->
+    <div id="smooth-wrapper">
+        <div id="smooth-content">
+
+            <!-- Header principal -->
+            <header>
+                <div class="container">
+                    <nav class="navbar navbar-expand-lg">
+                        <!-- Logo + Menu + Botão DOE AGORA -->
+                    </nav>
+                </div>
+            </header>
+
+            <main>
+                <!-- Seções de conteúdo -->
+            </main>
+
+            <footer>
+                <!-- Grid 8 colunas com menus -->
+                <!-- Bottom com logo + info + certificações -->
+                <!-- Copy com logo Midiaria -->
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- Scripts (ordem importante) -->
+    <script src="vendor/jquery/jquery.min.js"></script>
+    <script src="vendor/bootstrap/js/popper.min.js"></script>
+    <script src="vendor/bootstrap/js/bootstrap.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
+```
+
+---
+
+## Componentes Reutilizáveis
+
+
+## Classes Utilitárias
+
+| Classe | CSS |
+|--------|-----|
+| `.padding-tb` | padding: 100px 0 |
+| `.padding-t` | padding-top: 100px |
+| `.padding-b` | padding-bottom: 100px |
+| `.padding-tb-16` | padding: 16px 0 |
+| `.img-radius` | border-radius: 30px |
+| `.img-radius-12` | border-radius: 12px |
+| `.title` | 46px, azul, 500, mb: 54px |
+| `.button` | Botão padrão azul |
+| `.button.bord` | Botão com cortorno azul |
+
+---
+
+## Status das Páginas
+
+| Arquivo | Status | Observações |
+|---------|--------|-------------|
+| `index.html` | ✅ Completa | Home com todos os componentes |
+| `quem-somos.html` | 🔄 Em progresso | - |
+| `como-ajudar.html` | ✅ Completa | Página de doação |
+| `doacao-de-itens.html` | 🔄 Em progresso | - |
+| `empresas-iluminadas.html` | ✅ Completa | Seção "Categorias do programa" adicionada |
+| `voluntariado.html` | ✅ Completa | - |
+| `nota-fiscal.html` | 🔄 Em progresso | - |
+| `imoveis-a-venda.html` | 🔄 Em progresso | Listagem de imóveis |
+| `imovel.html` | 🔄 Em progresso | Página individual de imóvel |
+
+---
+
+## JavaScript (script.js)
+
+O arquivo usa um objeto `app` com métodos:
+
+```javascript
+var app = {
+    menuFix: () => {},       // Clona menu para header fixo
+    mobileMenu: () => {},    // Menu mobile (comentado)
+    swiper: () => {},        // Inicializa swipers via data-attributes
+    counterNumbers: () => {},// Animação de contadores
+    smoothScroll: () => {},  // GSAP ScrollSmoother
+    scrollAnima: () => {},   // Animações de scroll (áreas, banner)
+    init: () => {}           // Inicialização no DOMContentLoaded
+}
+app.init()
+```
+
+---
+
+## Breakpoints Responsivos
+
+```css
+@media (min-width: 1400px) { /* XL+ */ }
+@media (max-width: 1399px) { /* < XL */ }
+@media (min-width: 1200px) and (max-width: 1399px) { /* LG-XL */ }
+@media (max-width: 991px) { /* < LG - Tablet */ }
+@media (max-width: 767px) { /* < MD - Mobile */ }
+@media (max-width: 350px) { /* Muito pequeno */ }
+```
+
+---
+
+## Tarefas Pendentes
+
+- [x] Completar seção "Categorias do programa" em `empresas-iluminadas.html`
+- [ ] Finalizar páginas em progresso
+- [ ] Implementar responsividade completa
+- [ ] Adicionar favicon nas páginas internas
+- [ ] Revisar textos placeholder (Lorem ipsum)
+- [ ] Conectar links do menu de navegação
+- [ ] Preencher links do footer
+
+---
+
+## Notas para Desenvolvimento
+
+1. **Imagens:** Preferir formato `.webp` para fotos, `.svg` para ícones/logos
+2. **Botões:** Usar classe `.button`, variante `.button.blue` para fundo azul
+3. **Espaçamento:** Usar `.padding-tb` entre seções
+4. **Títulos:** Sempre usar `.subtitle` + `.title` em sequência
+5. **Grid:** Usar Bootstrap `.row` + `.col-lg-*` para layouts
+6. **Swiper:** Configurar via data-attributes, não editar script.js
+7. **CSS Aninhado:** Sempre aninhar estilos dentro da seção pai para evitar conflitos (ex: `.cat-program .category-item` em vez de `.category-item`)
+8. **Textos em container:** Manter textos dentro de `.container` para alinhamento central consistente
+
+---
+
+*Documento gerado para auxiliar no desenvolvimento contínuo do projeto.*

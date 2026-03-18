@@ -1,0 +1,586 @@
+/* Fonts Setup */
+@font-face {
+    font-family: 'Hilton Serif';
+    src: url('../fonts/HiltonSerif-Regular.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Hilton Serif';
+    src: url('../fonts/HiltonSerif-Medium.otf') format('opentype');
+    font-weight: 500;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Hilton Sans';
+    src: url('../fonts/HiltonSans-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Hilton Sans';
+    src: url('../fonts/HiltonSans-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+}
+
+
+:root {
+    --blue:   #002E60;    /* Cor principal */
+    --blue-light: #69D8FA;    /* Cor secundária */
+    --white:  #fff;       /* Fundo claro */
+    --gray:   #F0E9E6;    /* Fundo alternativo */
+    --shadow:   0 14px 60px 0 rgba(1, 77, 162, 0.13);    /* Sombra */
+    --blue-dark: #104C97; /* Novo azul do título */
+}
+
+/* Base Styles */
+body {
+    font-family: 'Hilton Sans';
+    overflow-x: hidden;
+}
+
+/* Utilities from CONTEXT.md */
+.padding-tb { padding: 100px 0; }
+.padding-t { padding-top: 100px; }
+.padding-b { padding-bottom: 100px; }
+.padding-tb-16 { padding: 16px 0; }
+.img-radius { border-radius: 30px; }
+.img-radius-12 { border-radius: 12px; }
+
+/* Header Styles */
+header {
+    background-color: var(--blue);
+    padding: 20px 0;
+}
+
+header .navbar-brand img {
+    max-height: 75px; /* Adjust based on actual logo size */
+}
+
+header .navbar-expand-lg .navbar-nav .nav-link {
+    color: var(--white) !important;
+    font-size: 20.483px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 117%; /* 23.965px */
+    letter-spacing: -0.41px;
+    position: relative;
+    padding-bottom: 5px; /* Space for the underline */
+    margin: 0 50px; /* Spacing between items */
+    transition: all 0.3s ease;
+    padding-right: 0;
+    padding-left: 0;
+}
+
+header .nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: -5px; /* Position below text */
+    left: 0;
+    background-color: var(--blue-light);
+    transition: width 0.3s ease;
+}
+
+header .nav-link:hover::after,
+header .nav-link.active::after {
+    width: 100%;
+}
+
+/* Components */
+.title {
+    font-size: 46px;
+    color: var(--blue);
+    font-weight: 500;
+    margin-bottom: 54px;
+    font-family: 'Hilton Serif';
+}
+
+.button {
+    font-family: 'Hilton Serif';
+    display: inline-block;
+padding: 23px 60px;
+    background-color: var(--blue-dark);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 8px; /* Assumed */
+    transition: all 0.3s;
+    line-height: 117%; /* 28.08px */
+    letter-spacing: -0.48px;
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.button.blue {
+    background-color: var(--blue-dark);
+    color: var(--white);
+}
+
+.button.bord {
+    border: 2px solid var(--blue);
+    background: transparent;
+    color: var(--blue);
+}
+
+/* Header Fix */
+header.fix {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: var(--blue); /* Matched to main header based on design */
+    box-shadow: var(--shadow);
+    z-index: 1000;
+    display: none; /* Controlled by JS */
+    padding: 10px 0;
+}
+
+header.fix .nav-link {
+    font-size: 18px; /* Slightly smaller for fixed header if needed */
+}
+
+
+
+/* Hero Banner Styles */
+.hero-banner {
+    background: var(--gray) url(../img/bg-banner.webp);
+    overflow: hidden;
+    position: relative; /* Context for absolute image */
+}
+
+.banner-content {
+    padding: 80px 0; /* Vertical padding only */
+    position: relative;
+    z-index: 2; /* Ensure text is above if overlap occurs */
+}
+
+.banner-content h1 {
+    color: var(--blue-dark);
+    font-family: "Hilton Serif", serif;
+    font-size: 51.96px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 117%; /* 60.793px */
+    letter-spacing: -1.039px;
+    margin-bottom: 40px;
+}
+
+.benefits-list {
+    margin-bottom: 40px;
+}
+
+.benefit-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.benefit-item .icon {
+    flex-shrink: 0;
+    width: 44px;
+    margin-right: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.benefit-item .icon img {
+    max-width: 100%;
+    height: auto;
+}
+
+.benefit-item p {
+    color: #000;
+    font-family: "Hilton Sans", sans-serif;
+    font-size: 26px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 110%; /* 28.6px */
+    letter-spacing: -0.52px;
+    margin: 0;
+}
+
+/* Image Wrapper logic for responsive fluid split */
+.banner-image-wrapper {
+    width: 100%;
+    height: 400px; /* Default height for mobile */
+    position: relative;
+}
+
+.banner-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Desktop Split Layout */
+@media (min-width: 992px) {
+    .banner-image-wrapper {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 55%; /* Takes exactly half the viewport */
+        height: 100%;
+        margin: 0;
+    }
+
+    .hero-banner {
+        /* Ensure section has min-height if content is small, though content usually dictates */
+        min-height: 600px;
+    }
+
+
+    .banner-content {
+        padding: 100px 0; /* More vertical breathing room on desktop */
+    }
+}
+
+/* Experiences Section Styles */
+.experiences {
+    position: relative;
+}
+
+.experiences .bg {
+    position: absolute;
+    bottom: -158px;
+    right: 0;
+    width: 270px;
+    height: 679px;
+    z-index: -1;
+}
+
+.section-title {
+    color: var(--blue-dark);
+    text-align: center;
+    font-family: "Hilton Serif", serif;
+    font-size: 46px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 117%; /* 53.82px */
+    letter-spacing: -0.92px;
+}
+
+.experience-card {
+    position: relative;
+    border-radius: 28px;
+    overflow: hidden;
+    height: 500px; /* Fixed height for consistency */
+    background-size: cover;
+    background-position: center;
+    /* Create a dark gradient overlay at the bottom for text readability */
+    box-shadow: inset 0 -200px 150px -50px rgba(0,0,0,0.7);
+}
+
+/* Override responsive margins for exact spacing request (38px) */
+/* Bootstrap g-4 is 1.5rem = 24px. We need wider gaps if using grid or margins.
+   User asked "Espaços entre os blocos 38px".
+*/
+.row.g-4 {
+    --bs-gutter-y: 38px; /* Override vertical gutter if needed */
+}
+
+.experience-card-tag {
+    position: absolute;
+    top: 30px;
+    left: 75px;
+    z-index: 2;
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #009CDE;
+    color: var(--white);
+    font-family: 'Hilton Serif';
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.2;
+    border-radius: 50px;
+}
+
+.experience-card .card-content {
+    position: absolute;
+    bottom: 63px;
+    left: 75px;
+    right: 75px; /* Ensure text doesn't hit edge */
+    z-index: 2;
+}
+
+.experience-card h3 {
+    color: var(--white);
+    font-family: "Hilton Serif", serif;
+    font-size: 46.371px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 110%; /* 51.008px */
+    letter-spacing: -0.927px;
+    margin-bottom: 10px;
+}
+
+.experience-card p {
+    color: var(--white);
+    font-family: "Hilton Sans", sans-serif;
+    font-size: 30.431px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 134%; /* 40.778px */
+    letter-spacing: -0.609px;
+    margin: 0;
+}
+
+@media (max-width: 991px) {
+    .experience-card {
+        height: 400px;
+    }
+    .experience-card-tag {
+        top: 20px;
+        left: 30px;
+        font-size: 14px;
+        padding: 8px 16px;
+    }
+    .experience-card .card-content {
+        left: 30px;
+        bottom: 30px;
+        right: 30px;
+    }
+    .experience-card h3 {
+        font-size: 32px;
+    }
+    .experience-card p {
+        font-size: 20px;
+    }
+}
+
+/* FAQ Section Styles */
+.faq  {
+    padding-bottom: 300px;
+    position: relative;
+}
+.faq img {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+}
+.section-subtitle {
+    font-family: "Hilton Sans", sans-serif;
+    font-size: 21px;
+    color: #333; /* Fallback text color */
+    margin-bottom: 40px;
+}
+
+.accordion-item {
+    border: none;
+    border-radius: 30px !important; /* Force radius on item */
+    box-shadow: 0 14px 60px 0 rgba(1, 77, 162, 0.13);
+    margin-bottom: 20px;
+    overflow: hidden; /* For radius */
+}
+
+.accordion-button {
+    font-family: "Hilton Serif", serif;
+    font-size: 26px; /* Adjust size as per screenshot look */
+    color: var(--blue-dark);
+    font-weight: 500;
+    padding: 25px 50px; /* Spacious click area */
+    background-color: var(--white);
+    border: none;
+    box-shadow: none !important; /* Remove bootstrap focus shadow */
+    font-weight: 500;
+    line-height: 117%; /* 30.42px */
+    letter-spacing: -0.52px;
+}
+.accordion-button span {
+    max-width: 500px;
+}
+
+.accordion-button:not(.collapsed) {
+    color: var(--blue-dark);
+    background-color: var(--white); /* Keep white background when open */
+    box-shadow: none;
+}
+
+.accordion-body {
+    color: #000;
+    font-size: 22px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 151%; /* 33.22px */
+    letter-spacing: -0.44px;
+    padding: 0 50px 25px; /* Spacious click area */
+    max-width: 550px;
+}
+
+/* Button Radius Update (Pill shape based on screenshot) */
+.button {
+    border-radius: 50px; /* Updated to pill shape for this section and footer */
+    font-weight: 500;
+}
+
+.button.white {
+    background-color: var(--white);
+    color: var(--blue);
+    padding: 19px 54px;
+    font-size: 18px;
+}
+
+/* Footer Styles */
+.main-footer {
+    background: var(--blue) url(../img/bg-rodape.webp) right bottom no-repeat;
+    padding: 80px 0;
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Logos */
+.footer-logo {
+    height: 75px; /* Adjust based on image aspect ratio */
+    width: auto;
+    filter: brightness(0) invert(1); /* Ensure white version if image is colored, or assume it's white */
+}
+
+/* If logo.png is colored, this filter makes it white. Check if needed.
+   The user uploaded "logo.png" for header, which might be white or colored.
+   In header it was over dark blue. Re-using same logo.
+   If it's already white, filter does nothing or weirds it out.
+   Header used it directly on dark blue, so likely it's white.
+   Hilton logo "hilton.png" might be black? If so, invert it.
+*/
+
+.footer-logo-hilton {
+    height: 68px; /* Usually smaller text logo */
+    width: auto;
+    /* filter: brightness(0) invert(1);  Enable if hilton.png is black text */
+}
+
+/* Links */
+.footer-link {
+    color: var(--white);
+    font-family: "Hilton Sans", sans-serif;
+    font-size: 20px;
+    text-decoration: underline;
+    transition: opacity 0.3s;
+}
+
+.footer-link:hover {
+    color: var(--white);
+    opacity: 0.8;
+}
+
+/* Copyright */
+.copyright {
+    font-family: "Hilton Sans", sans-serif;
+    font-size: 20px;
+    margin-top: 40px;
+    opacity: 0.8;
+}
+.navbar-toggler-icon {
+    filter: brightness(0) invert(1);
+}
+.navbar-toggler:focus {
+    box-shadow: none;
+}
+header .button.blue {
+    font-size: 14px;
+}
+/* Responsive adjustments */
+@media (max-width: 1199px) {
+    .button {
+        font-size: 22px;
+    }
+    .section-title {
+        font-size: 40px;
+    }
+    .section-title br {
+        display: none;
+    }
+}
+@media (max-width: 991px) {
+    header .navbar-brand img {
+        max-height: 46px;
+    }
+    header .button.blue {
+        font-size: 14px;
+        padding: 7px 27px;
+    }
+    .navbar-collapse {
+        padding-top: 20px;
+    }
+    .button.white {
+        display: table;
+        margin: 0 auto;
+    }
+    .footer-link {
+        display: block;
+        text-align: center;
+        margin: 30px 0;
+    }
+    .copyright {
+        text-align: center;
+    }
+    .faq img {
+        width: 68%;
+    }
+    .experiences .bg {
+        display: none;
+    }
+}
+@media (max-width: 768px) {
+    .logo-group {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .banner-content h1 {
+        font-size: 38px;
+    }
+    .benefit-item p {
+        font-size: 21px;
+    }
+    .banner-content {
+        padding-bottom: 30px;
+    }
+    .banner-image-wrapper {
+        height: 350px;
+    }
+    .section-title {
+        font-size: 32px;
+    }
+    .experience-card h3 {
+        font-size: 20px;
+    }
+    .experience-card p {
+        font-size: 16px;
+    }
+    .button {
+        font-size: 16px;
+    }
+    .padding-tb {
+        padding: 50px 0;
+    }
+    .experiences .button {
+        width: 100%;
+    }
+    .button.bord {
+        padding: 21px 60px;
+    }
+    .accordion-button {
+        font-size: 16px;
+        padding: 25px 25px;
+    }
+    .accordion-body {
+        color: #000;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 126%;
+        letter-spacing: -0.44px;
+        padding: 0 25px 20px;
+        max-width: 550px;
+    }
+    .hero-banner .col-lg-5 {
+        padding-left: 30px;
+    }
+}
